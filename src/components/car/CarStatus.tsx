@@ -1,4 +1,4 @@
-import { COLOR, FullColor } from "@/src/types/colors";
+import { COLOR } from "@/src/types/colors";
 import { TYPOGRAPHY_BODY } from "@/src/types/typography";
 import { CSSProperties } from "react";
 
