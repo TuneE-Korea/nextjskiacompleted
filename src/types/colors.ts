@@ -24,7 +24,6 @@ export type CoolGreyColor = `${CoolGreyTone}${CoolGreyIntensity}`;
 export type FullColor = PrimaryColor | SecondaryColor | CoolGreyColor;
 
 export const COLOR: Partial<Record<FullColor, HexColor>> = {
-  //test
   Black: "#05141F",
   White: "#ffffff",
   GreenDefaultNormal: "#5D7D2B",
