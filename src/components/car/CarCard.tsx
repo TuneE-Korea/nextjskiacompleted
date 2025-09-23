@@ -3,7 +3,10 @@ import CarName, { carNameProps } from "./CarName";
 import CarNumber, { CarNumberProps } from "./CarNumber";
 import CarStatus, { CarStatusProps, StatusType } from "./CarStatus";
 
-export type CarCardProps = Omit<carNameProps & CarNumberProps & CarStatusProps, "color">;
+export type CarCardProps = Omit<
+  carNameProps & CarNumberProps & CarStatusProps,
+  "color"
+>;
 
 const CarCard = ({ carName, carNumber, status }: CarCardProps) => {
   const carCardObj: Record<StatusType, any> = {
@@ -22,7 +25,15 @@ const CarCard = ({ carName, carNumber, status }: CarCardProps) => {
   };
 
   return (
-    <article style={{ backgroundColor: carCardObj[status].backgroundColor, display: "flex", flexDirection: "column", gap: "8px", padding: "20px 24px" }}>
+    <article
+      style={{
+        backgroundColor: carCardObj[status].backgroundColor,
+        display: "flex",
+        flexDirection: "column",
+        gap: "8px",
+        padding: "20px 24px",
+      }}
+    >
       <div style={{ display: "flex", justifyContent: "space-between" }}>
         <CarName carName={carName} color={carCardObj[status].color} />
         <CarStatus status={status} />

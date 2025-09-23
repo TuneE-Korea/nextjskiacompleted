@@ -7,17 +7,17 @@ import { useState } from "react";
 
 export default function Home() {
   const [isLeft, setIsLeft] = useState<boolean>(false);
-  const click = (isLeft: boolean) => {
-    setIsLeft((prev) => isLeft);
+  const click = (isLeftClick: boolean) => {
+    setIsLeft(() => isLeftClick);
   };
   return (
     <>
       <Navigation
-        leftclick={() => click(true)}
-        rightclick={() => click(false)}
-        isLeft={isLeft}
-        completedCount={cars.filter((v: any) => v.status == "completed").length}
-        pendingCount={cars.filter((v: any) => v.status != "completed").length}
+        notYetCount={cars.filter((v) => v.status != "completed").length}
+        completedCount={cars.filter((v) => v.status == "completed").length}
+        On={isLeft}
+        leftClick={() => click(true)}
+        rightClick={() => click(false)}
       />
       {cars
         .filter((v) =>

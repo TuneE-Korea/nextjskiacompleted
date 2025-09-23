@@ -2,33 +2,34 @@
 import Tab from "./Tab";
 
 type navigationProps = {
-  pendingCount: number;
+  leftClick: () => void;
+  rightClick: () => void;
+  notYetCount: number;
   completedCount: number;
-  isLeft: boolean;
-  leftclick: () => void;
-  rightclick: () => void;
+  On: boolean;
 };
 
 const Navigation = ({
+  leftClick,
+  rightClick,
+  notYetCount,
   completedCount,
-  pendingCount,
-  leftclick,
-  rightclick,
-  isLeft,
+  On,
 }: navigationProps) => {
   return (
     <nav style={{ display: "flex" }}>
       <Tab
-        onClick={leftclick}
+        clickEventFuction={leftClick}
+        count={notYetCount}
+        isActive={On}
         tabContents="진행대기"
-        count={pendingCount}
-        isActive={isLeft}
       />
+
       <Tab
-        onClick={rightclick}
-        tabContents="완료"
+        clickEventFuction={rightClick}
         count={completedCount}
-        isActive={!isLeft}
+        isActive={!On}
+        tabContents="완료"
       />
     </nav>
   );

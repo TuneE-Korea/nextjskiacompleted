@@ -1,16 +1,16 @@
 import { COLOR } from "@/src/types/colors";
 
 type TabProps = {
-  onClick: () => void;
+  clickEventFuction: () => void;
   isActive: boolean;
   tabContents: "진행대기" | "완료";
   count: number;
 };
 
-const Tab = ({ onClick, isActive, tabContents, count }: TabProps) => {
+const Tab = ({ clickEventFuction, isActive, tabContents, count }: TabProps) => {
   return (
     <div
-      onClick={onClick}
+      onClick={clickEventFuction}
       style={{
         padding: "10px 40px",
         textAlign: "center",
