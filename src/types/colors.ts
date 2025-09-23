@@ -4,15 +4,27 @@ export type PrimaryColor = "Black" | "White";
 type SecondaryTone = "Green" | "Red";
 type SecondaryIntensity = "Default" | "Dark" | "Ligth" | "Variant";
 type SecondaryOptional = "Bg" | "Keybox" | "Tag" | "Normal";
-export type SecondaryColor = `${SecondaryTone}${SecondaryIntensity}${SecondaryOptional}`;
+export type SecondaryColor =
+  `${SecondaryTone}${SecondaryIntensity}${SecondaryOptional}`;
 
 type CoolGreyTone = "CoolGrey";
-type CoolGreyIntensity = "5" | "10" | "20" | "30" | "40" | "50" | "60" | "70" | "80" | "90";
+type CoolGreyIntensity =
+  | "5"
+  | "10"
+  | "20"
+  | "30"
+  | "40"
+  | "50"
+  | "60"
+  | "70"
+  | "80"
+  | "90";
 export type CoolGreyColor = `${CoolGreyTone}${CoolGreyIntensity}`;
 
 export type FullColor = PrimaryColor | SecondaryColor | CoolGreyColor;
 
 export const COLOR: Partial<Record<FullColor, HexColor>> = {
+  //test
   Black: "#05141F",
   White: "#ffffff",
   GreenDefaultNormal: "#5D7D2B",
