@@ -13,9 +13,9 @@ export default function Home() {
   return (
     <>
       <Navigation
-        isLeft={isLeft}
         leftclick={() => click(true)}
         rightclick={() => click(false)}
+        isLeft={isLeft}
         completedCount={cars.filter((v: any) => v.status == "completed").length}
         pendingCount={cars.filter((v: any) => v.status != "completed").length}
       />
